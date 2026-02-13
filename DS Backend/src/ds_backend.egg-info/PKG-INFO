@@ -1,0 +1,59 @@
+Metadata-Version: 2.4
+Name: ds-backend
+Version: 0.1.0
+Summary: Distributed Task Processing demo
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+
+# Distributed Task Processing (mini Celery)
+
+[![CI](https://github.com/<your-org>/<your-repo>/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-org>/<your-repo>/actions)
+
+Requirements:
+- Redis running locally (or set `REDIS_URL`) for real integration
+- Python 3.8+
+
+Quick install:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Run API (development):
+
+```bash
+uvicorn src.app.main:app --reload
+```
+
+Run a worker (in another terminal):
+
+```bash
+python -m src.app.worker
+```
+
+Submit job (example):
+
+```bash
+curl -X POST "http://127.0.0.1:8000/jobs" -H "Content-Type: application/json" -d '{"type":"echo","payload":{"msg":"hello"}}'
+```
+
+Run tests:
+
+```bash
+pytest -q
+```
+
+Integration demo (no external Redis required):
+
+This repository includes a small in-memory demo that runs the API and a worker together without Redis. To run it:
+
+```bash
+python scripts/integration_demo.py
+```
+
+CI:
+
+- A GitHub Actions workflow is included at `.github/workflows/ci.yml` which installs dependencies and runs `pytest` on push and pull requests.
+- Replace the badge URL above with your repository path to enable the badge.
